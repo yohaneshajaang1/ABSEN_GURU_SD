@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Absen Jam Guru SD</title>
+<style>
+body{font-family:Arial;background:#eef2f7}
+.box{background:white;padding:20px;border-radius:10px;width:400px;margin:50px auto}
+button{width:100%;padding:8px;margin-top:10px;background:#2c7be5;color:white;border:none;font-size:16px}
+select{width:100%;padding:8px;margin-top:10px;font-size:16px}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h3>Absen Guru SD</h3>
+<select id="guru">
+<option value="">Pilih Guru</option>
+<option value="Ibu Siti">Ibu Siti</option>
+<option value="Pak Andi">Pak Andi</option>
+<option value="Ibu Rina">Ibu Rina</option>
+</select>
+
+<button onclick="masuk()">Absen Masuk</button>
+<button onclick="pulang()">Absen Pulang</button>
+</div>
+
+<script>
+function masuk(){
+let g=document.getElementById("guru").value;
+if(!g){alert("Pilih guru dulu");return;}
+let now=new Date();
+alert(g + " absen MASUK jam: " + now.toLocaleTimeString());
+}
+
+function pulang(){
+let g=document.getElementById("guru").value;
+if(!g){alert("Pilih guru dulu");return;}
+let now=new Date();
+alert(g + " absen PULANG jam: " + now.toLocaleTimeString());
+}
+</script>
+
+</body>
+</html>

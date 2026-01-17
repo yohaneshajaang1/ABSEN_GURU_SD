@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Data Guru SD</title>
+<style>
+body{font-family:Arial;background:#eef2f7}
+.box{background:white;padding:20px;border-radius:10px;width:500px;margin:50px auto}
+input, select{width:100%;padding:8px;margin:5px 0;font-size:14px}
+button{width:100%;padding:8px;margin-top:10px;background:#2c7be5;color:white;border:none;font-size:16px}
+table{width:100%;border-collapse:collapse;margin-top:20px}
+th,td{border:1px solid #ccc;padding:6px;text-align:center}
+th{background:#2c7be5;color:white}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h3>Data Guru SD</h3>
+<input id="nama" placeholder="Nama">
+<input id="nip" placeholder="NIP">
+<input id="nik" placeholder="NIK">
+<input id="jabatan" placeholder="Jabatan">
+<input id="gelar" placeholder="Gelar">
+<input id="mapel" placeholder="Mapel">
+<input id="lama" placeholder="Lama Bekerja (tahun)">
+<button onclick="tambah()">Tambah Guru</button>
+
+<table>
+<thead>
+<tr><th>Nama</th><th>NIP</th><th>NIK</th><th>Jabatan</th><th>Gelar</th><th>Mapel</th><th>Lama Kerja</th></tr>
+</thead>
+<tbody id="tabel"></tbody>
+</table>
+</div>
+
+<script>
+let guru=[];
+
+function tambah(){
+let n=document.getElementById("nama").value;
+let nip=document.getElementById("nip").value;
+let nik=document.getElementById("nik").value;
+let jab=document.getElementById("jabatan")

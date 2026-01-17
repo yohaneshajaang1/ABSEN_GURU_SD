@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rekap Kehadiran Guru SD</title>
+<style>
+body{font-family:Arial;background:#eef2f7}
+.box{background:white;padding:20px;border-radius:10px;width:600px;margin:50px auto}
+table{width:100%;border-collapse:collapse;margin-top:20px}
+th,td{border:1px solid #ccc;padding:6px;text-align:center}
+th{background:#2c7be5;color:white}
+button{padding:8px;margin-top:10px;background:#2c7be5;color:white;border:none;width:100%}
+input{padding:8px;width:100%;margin-top:10px}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h3>Rekap Kehadiran Guru SD</h3>
+<input type="month" id="bulan">
+<button onclick="load()">Tampilkan Rekap</button>
+
+<table>
+<thead>
+<tr><th>Ranking</th><th>Nama</th><th>Hadir</th><th>Izin</th><th>Sakit</th><th>Alfa</th><th>% Hadir</th></tr>
+</thead>
+<tbody id="tabel"></tbody>
+</table>
+</div>
+
+<script>
+// Contoh data dummy, nanti bisa diganti dengan Google Sheets
+let data=[
+["Ibu Siti",20,0,1,0],
+["Pak Andi",18,2,1,0],
+["Ibu Rina",19,0,2,0]
+];
+
+function load(){
+let t=document.getElementById("tabel");
+t.innerHTML="";
+data.sort((a,b)=>b[4]-a[4]); // ranking % Hadir
+data.forEach((g,i)=>{
+let tota
